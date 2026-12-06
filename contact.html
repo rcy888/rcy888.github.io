@@ -3,7 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About Me - River Chen</title>
+  <title>Contact - River Chen</title>
+  <script>
+    try {
+      if (sessionStorage.getItem('typed')) document.documentElement.classList.add('typed');
+      else sessionStorage.setItem('typed', '1');
+    } catch (e) {}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet" />
@@ -25,18 +31,19 @@
       border-bottom: 1px solid #eee;
     }
     .logo {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
       font-size: 1.8rem;
       font-weight: 700;
     }
     nav a {
       margin-left: 1.5rem;
       text-decoration: none;
-      color: #333;
+      color: #777;
       font-weight: 500;
-      font-size: 1rem;
+      font-size: 0.9rem;
     }
     nav a:hover {
-      color: royalblue;
+      color: #2a4b9e;
     }
     main {
       padding: 4rem 2rem;
@@ -44,7 +51,7 @@
       margin: auto;
     }
     h1 {
-      font-family: 'IBM Plex Sans', sans-serif;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
       font-size: 2.5rem;
       margin-bottom: 1rem;
     }
@@ -52,22 +59,53 @@
       font-size: 1.2rem;
       line-height: 1.6;
     }
+    .logo .name { position: relative; }
+    .logo .name span {
+      position: relative;
+      white-space: pre;
+      opacity: 0;
+      animation: type 0.01s calc(0.2s + var(--i) * 0.09s) forwards;
+    }
+    /* underline cursor: shown after each letter until the next one appears */
+    .logo .name::before,
+    .logo .name span::after {
+      content: "";
+      position: absolute;
+      bottom: 0.06em;
+      width: 0.55em;
+      height: 0.12em;
+      background: #555;
+      opacity: 0;
+      animation: cursor 0.09s calc(0.2s + var(--i) * 0.09s);
+    }
+    .logo .name::before { left: 0; animation: cursor 0.2s; }
+    .logo .name span::after { left: 100%; }
+    .logo .name span:last-child::after { animation-duration: 0.3s; }
+    @keyframes type { to { opacity: 1; } }
+    @keyframes cursor { from, to { opacity: 1; } }
+    .typed .logo .name span { animation: none; opacity: 1; }
+    .typed .logo .name::before, .typed .logo .name span::after { display: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .logo .name span { animation: none; opacity: 1; }
+      .logo .name::before, .logo .name span::after { display: none; }
+    }
   </style>
 </head>
 <body>
 
   <header>
-    <div class="logo">River Chen</div>
+    <div class="logo"><span class="name"><span style="--i:0">R</span><span style="--i:1">i</span><span style="--i:2">v</span><span style="--i:3">e</span><span style="--i:4">r</span><span style="--i:5"> </span><span style="--i:6">C</span><span style="--i:7">h</span><span style="--i:8">e</span><span style="--i:9">n</span></span></div>
     <nav>
       <a href="index.html">Home</a>
       <a href="about.html">About Me</a>
       <a href="contact.html">Contact</a>
+      <a href="resume.html">Resume</a>
     </nav>
   </header>
 
   <main>
     <h1>Contact</h1>
-    <p>Feel free to reach out via email: <a href="riverychen@gmail.com">riverychen@gmail.com</a></p>
+    <p>Feel free to reach out via email: <a href="mailto:riveryc2@illinois.edu">riveryc2@illinois.edu</a></p>
   </main>
 
 </body>
