@@ -41,8 +41,8 @@
     ],
   )
 
-  // serif headings
-  show heading: set text(font: "IBM Plex Serif")
+  // Inter headings
+  show heading: set text(font: "Inter")
 
   // shrink headings
   show heading: it => text(it.body, fill: rgb(accent_color))
@@ -58,14 +58,16 @@
   //
   // show heading.where(level: 2): it => text(size: 12pt, it.body)
 
-  // Author
+  // Author (nudged up into the top margin)
+  v(-0.4cm)
   align(center)[
-    #block(text(font: "IBM Plex Serif", size: 18pt, fill: rgb(accent_color), weight: 700, [#smallcaps(author)]))
+    #block(below: 0.8em, text(font: "Inter", size: 18pt, fill: black, weight: 700, [#smallcaps(author)]))
   ]
 
   // Contact
-  pad(
-    top: 1pt,
+  block(
+    width: 100%,
+    below: 0.6em,
     align(center)[
       #smallcaps[#contacts.join("  |  ")]
     ],
