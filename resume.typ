@@ -61,7 +61,7 @@
   // Author (nudged up into the top margin)
   v(-0.4cm)
   align(center)[
-    #block(below: 0.8em, text(font: "Inter", size: 18pt, fill: black, weight: 700, [#smallcaps(author)]))
+    #block(below: 0.8em, text(font: ("Georgia", "Gelasio"), size: 18pt, fill: black, weight: 700, [#smallcaps(author)]))
   ]
 
   // Contact
@@ -314,7 +314,7 @@
   location: "Champaign, IL, USA",
   degrees: "B.S. Physics, Minor in Mathematics & Quantum Information Science",
   date: "Expected May 2027",
-  details: [GPA: 3.94 #h(1fr) James Scholar Honors Program in the Grainger College of Engineering],
+  details: [GPA: 3.95 #h(1fr) James Scholar Honors Program in the Grainger College of Engineering],
 )
 
 = Experience
